@@ -1,0 +1,516 @@
+[gd_scene load_steps=5 format=3 uid="uid://due8c1n7dhsrh"]
+
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ig7tw"]
+sky_material = SubResource("ProceduralSkyMaterial_7dm0k")
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+background_mode = 2
+sky = SubResource("Sky_ig7tw")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_0xm2m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 7.96, 0)
+shadow_enabled = true
+
+[node name="arch" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5699999, 0)
+size = Vector3(2.44, 2.58, 0.31)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="arch"]
+transform = Transform3D(0.6, 0, 0, 0, -4.3711392e-08, -2.6, 0, 1.0000001, -1.13649605e-07, -0.020000003, -0.9200001, 0)
+operation = 2
+radius = 0.75
+
+[node name="floor" type="CSGBox3D" parent="."]
+size = Vector3(100, 0.5, 100)
+
+[node name="AllForests" type="Node3D" parent="."]
+
+[node name="Forest" type="Node3D" parent="AllForests"]
+transform = Transform3D(-0.34202012, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, -0.34202012, -6.7599998, 0, 0)
+
+[node name="tree" type="CSGCylinder3D" parent="AllForests/Forest"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 0.95198, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest/tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree2" type="CSGCylinder3D" parent="AllForests/Forest"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -3.44802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest/tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree3" type="CSGCylinder3D" parent="AllForests/Forest"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 3.9192634)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest/tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree4" type="CSGCylinder3D" parent="AllForests/Forest"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest/tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree5" type="CSGCylinder3D" parent="AllForests/Forest"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 2.23198, 1.0644598, 3.4892635)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest/tree5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="Forest2" type="Node3D" parent="AllForests"]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 3.68, 0, 2.57)
+
+[node name="tree" type="CSGCylinder3D" parent="AllForests/Forest2"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 0.95198, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest2/tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree2" type="CSGCylinder3D" parent="AllForests/Forest2"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -3.44802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest2/tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree3" type="CSGCylinder3D" parent="AllForests/Forest2"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 3.9192634)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest2/tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree4" type="CSGCylinder3D" parent="AllForests/Forest2"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest2/tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree5" type="CSGCylinder3D" parent="AllForests/Forest2"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 2.23198, 1.0644598, 3.4892635)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest2/tree5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="Forest3" type="Node3D" parent="AllForests"]
+transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, -1.56, 0, 3.2899997)
+
+[node name="tree" type="CSGCylinder3D" parent="AllForests/Forest3"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 0.95198, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest3/tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree2" type="CSGCylinder3D" parent="AllForests/Forest3"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -3.44802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest3/tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree3" type="CSGCylinder3D" parent="AllForests/Forest3"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 3.9192634)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest3/tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree4" type="CSGCylinder3D" parent="AllForests/Forest3"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest3/tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree5" type="CSGCylinder3D" parent="AllForests/Forest3"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 2.23198, 1.0644598, 3.4892635)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest3/tree5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="Forest4" type="Node3D" parent="AllForests"]
+transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, -5.3699994, 0, 2.79)
+
+[node name="tree" type="CSGCylinder3D" parent="AllForests/Forest4"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 0.95198, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest4/tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree2" type="CSGCylinder3D" parent="AllForests/Forest4"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -3.44802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest4/tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree3" type="CSGCylinder3D" parent="AllForests/Forest4"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 3.9192634)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest4/tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree4" type="CSGCylinder3D" parent="AllForests/Forest4"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest4/tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree5" type="CSGCylinder3D" parent="AllForests/Forest4"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 2.23198, 1.0644598, 3.4892635)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest4/tree5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="Forest5" type="Node3D" parent="AllForests"]
+transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, 12.24, 0, -0.30999994)
+
+[node name="tree" type="CSGCylinder3D" parent="AllForests/Forest5"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 0.95198, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest5/tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree2" type="CSGCylinder3D" parent="AllForests/Forest5"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -3.44802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest5/tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree3" type="CSGCylinder3D" parent="AllForests/Forest5"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 3.9192634)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest5/tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree4" type="CSGCylinder3D" parent="AllForests/Forest5"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest5/tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree5" type="CSGCylinder3D" parent="AllForests/Forest5"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 2.23198, 1.0644598, 3.4892635)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest5/tree5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="Forest6" type="Node3D" parent="AllForests"]
+transform = Transform3D(-0.7660445, 0, -0.64278764, 0, 1, 0, 0.64278764, 0, -0.7660445, -2.4399996, 0, 11.85)
+
+[node name="tree" type="CSGCylinder3D" parent="AllForests/Forest6"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 0.95198, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest6/tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree2" type="CSGCylinder3D" parent="AllForests/Forest6"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -3.44802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest6/tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree3" type="CSGCylinder3D" parent="AllForests/Forest6"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 3.9192634)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest6/tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree4" type="CSGCylinder3D" parent="AllForests/Forest6"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest6/tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree5" type="CSGCylinder3D" parent="AllForests/Forest6"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 2.23198, 1.0644598, 3.4892635)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest6/tree5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="Forest7" type="Node3D" parent="AllForests"]
+transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, 8.2300005, 0, -11.359999)
+
+[node name="tree" type="CSGCylinder3D" parent="AllForests/Forest7"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 0.95198, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest7/tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree2" type="CSGCylinder3D" parent="AllForests/Forest7"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -3.44802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest7/tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree3" type="CSGCylinder3D" parent="AllForests/Forest7"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 3.9192634)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest7/tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree4" type="CSGCylinder3D" parent="AllForests/Forest7"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest7/tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree5" type="CSGCylinder3D" parent="AllForests/Forest7"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 2.23198, 1.0644598, 3.4892635)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest7/tree5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="Forest8" type="Node3D" parent="AllForests"]
+transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, -3.67, 0, -8.4)
+
+[node name="tree" type="CSGCylinder3D" parent="AllForests/Forest8"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 0.95198, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest8/tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree2" type="CSGCylinder3D" parent="AllForests/Forest8"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -3.44802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest8/tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree3" type="CSGCylinder3D" parent="AllForests/Forest8"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 3.9192634)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest8/tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree4" type="CSGCylinder3D" parent="AllForests/Forest8"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest8/tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree5" type="CSGCylinder3D" parent="AllForests/Forest8"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 2.23198, 1.0644598, 3.4892635)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest8/tree5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="Forest9" type="Node3D" parent="AllForests"]
+transform = Transform3D(-0.7660445, 0, -0.64278764, 0, 1, 0, 0.64278764, 0, -0.7660445, 10.23, 0, -1.4699991)
+
+[node name="tree" type="CSGCylinder3D" parent="AllForests/Forest9"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 0.95198, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest9/tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree2" type="CSGCylinder3D" parent="AllForests/Forest9"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -3.44802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest9/tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree3" type="CSGCylinder3D" parent="AllForests/Forest9"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 3.9192634)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest9/tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree4" type="CSGCylinder3D" parent="AllForests/Forest9"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest9/tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree5" type="CSGCylinder3D" parent="AllForests/Forest9"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 2.23198, 1.0644598, 3.4892635)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest9/tree5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="Forest10" type="Node3D" parent="AllForests"]
+transform = Transform3D(0.98480785, 0, -0.17364815, 0, 1, 0, 0.17364815, 0, 0.98480785, 2.9800005, 0, -12.849998)
+
+[node name="tree" type="CSGCylinder3D" parent="AllForests/Forest10"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 0.95198, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest10/tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree2" type="CSGCylinder3D" parent="AllForests/Forest10"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -3.44802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest10/tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree3" type="CSGCylinder3D" parent="AllForests/Forest10"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 3.9192634)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest10/tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree4" type="CSGCylinder3D" parent="AllForests/Forest10"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest10/tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree5" type="CSGCylinder3D" parent="AllForests/Forest10"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 2.23198, 1.0644598, 3.4892635)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest10/tree5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="Forest11" type="Node3D" parent="AllForests"]
+transform = Transform3D(0.98480785, 0, -0.17364815, 0, 1, 0, 0.17364815, 0, 0.98480785, 2.9800005, 0, -12.849998)
+
+[node name="tree" type="CSGCylinder3D" parent="AllForests/Forest11"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 0.95198, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest11/tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree2" type="CSGCylinder3D" parent="AllForests/Forest11"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -3.44802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest11/tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree3" type="CSGCylinder3D" parent="AllForests/Forest11"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 3.9192634)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest11/tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree4" type="CSGCylinder3D" parent="AllForests/Forest11"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.52802, 1.0644598, 2.2192636)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest11/tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="tree5" type="CSGCylinder3D" parent="AllForests/Forest11"]
+transform = Transform3D(0.9, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 2.23198, 1.0644598, 3.4892635)
+radius = 0.17
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AllForests/Forest11/tree5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0222224, 0.8611109, 0)
+cone = true
+
+[node name="ProtoController" parent="." instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0, 5.0299997)
+script = null

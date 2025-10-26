@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://cgqq1wbl6i6yd"]
+
+[ext_resource type="Script" uid="uid://cmcl0q6npg77q" path="res://missile_2.gd" id="1_lgaqs"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1tcmc"]
+
+[node name="Missile2" type="RayCast3D"]
+top_level = true
+script = ExtResource("1_lgaqs")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.294, 0, 0, 0, 0.294, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_1tcmc")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 8.128
+one_shot = true
+autostart = true
